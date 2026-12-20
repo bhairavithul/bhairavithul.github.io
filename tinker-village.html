@@ -30,12 +30,18 @@
 <link rel="stylesheet" href="css/design-system.css">
 <style>
 /* Features delivered: horizontal row of videos (no autoplay) */
-.feature-scroller{display:flex;flex-wrap:nowrap;gap:1.25rem;overflow-x:auto;padding-bottom:1rem;margin-top:1.25rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#sec-features{min-width:0}
+.feature-scroller{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:clamp(1.75rem,3vw,2.75rem);width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:1.25rem;margin-top:1.5rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
 .feature-scroller:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.feature-card{flex:1 0 240px;max-width:320px;margin:0;display:flex;flex-direction:column;gap:.9rem;scroll-snap-align:start}
+.feature-card{flex:1 0 240px;max-width:320px;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:1rem;text-align:left;scroll-snap-align:start}
 .feature-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#1f1a1b;border-radius:12px}
-.feature-card figcaption h3{margin:0 0 .35rem}
+.feature-card figcaption,.feature-card figcaption h3,.feature-card figcaption p{text-align:left}
+.feature-card figcaption h3{margin:0 0 .4rem}
 .feature-card figcaption p{margin:0}
+/* Smaller screens: fixed-width cards so the next one peeks in and the row scrolls sideways */
+@media (max-width:1100px){
+  .feature-card{flex:0 0 min(280px,78vw);max-width:none}
+}
 </style>
 </head>
 <body>
@@ -203,7 +209,7 @@
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <span>team? me, myself and i</span>
+    <span>Mumbai, India</span>
     <span>built with claude, deployed on github</span>
     <span>©2026 bhairavi thul</span>
   </div>
