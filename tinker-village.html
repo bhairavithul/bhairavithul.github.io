@@ -28,6 +28,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/design-system.css">
+<style>
+/* Features delivered: horizontal row of videos (no autoplay) */
+.feature-scroller{display:flex;flex-wrap:nowrap;gap:1.25rem;overflow-x:auto;padding-bottom:1rem;margin-top:1.25rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.feature-scroller:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.feature-card{flex:1 0 240px;max-width:320px;margin:0;display:flex;flex-direction:column;gap:.9rem;scroll-snap-align:start}
+.feature-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#1f1a1b;border-radius:12px}
+.feature-card figcaption h3{margin:0 0 .35rem}
+.feature-card figcaption p{margin:0}
+</style>
 </head>
 <body>
 
@@ -92,13 +101,61 @@
     </section>
     </div>
 
+    <section class="cs-block" id="sec-features" aria-labelledby="sec-features-title">
+      <h2 id="sec-features-title" class="heading-md"><span class="badge">C</span>Features Delivered</h2>
+      <p class="cs-question content-lg text-01">What did I design and ship?</p>
+      <p>Tinker Village is a school community app for teachers. These are four features I designed and shipped. Press play on any clip to watch it.</p>
+      <div class="feature-scroller" role="region" aria-label="Feature videos, scroll sideways to see all four" tabindex="0">
+        <figure class="feature-card">
+          <video controls preload="metadata" playsinline aria-label="Primary Onboarding flow in the Tinker Village app">
+            <source src="videos/Primary%20Onboarding.MOV">
+            Your browser can’t play this video.
+          </video>
+          <figcaption>
+            <h3 class="heading-sm">Primary Onboarding</h3>
+            <p class="content-md">I used Mixpanel data to decide at which point in the journey each feature should be introduced. I built the information architecture first, then the logic flow for primary onboarding. The flow chart is in this case study.</p>
+          </figcaption>
+        </figure>
+        <figure class="feature-card">
+          <video controls preload="metadata" playsinline aria-label="Discovery Onboarding with first and second nudges in the Tinker Village app">
+            <source src="videos/Discovery%20Onboarding.MOV">
+            Your browser can’t play this video.
+          </video>
+          <figcaption>
+            <h3 class="heading-sm">Discovery Onboarding</h3>
+            <p class="content-md">Discovery onboarding explains the app through a first and second nudge, placed where each feature matters most. I mapped its logic as a flow chart, which is also in this case study.</p>
+          </figcaption>
+        </figure>
+        <figure class="feature-card">
+          <video controls preload="metadata" playsinline aria-label="Grade and subject filters in the Tinker Village app">
+            <source src="videos/Grade%20%26%20Subject%20Filter.MOV">
+            Your browser can’t play this video.
+          </video>
+          <figcaption>
+            <h3 class="heading-sm">Filters</h3>
+            <p class="content-md">One teacher can teach several grades, and in primary school often two subjects. These filters let a teacher see only what applies to the classes they teach.</p>
+          </figcaption>
+        </figure>
+        <figure class="feature-card">
+          <video controls preload="metadata" playsinline aria-label="Comments and reactions in the Tinker Village app">
+            <source src="videos/Comments%20%26%20Reactions.MOV">
+            Your browser can’t play this video.
+          </video>
+          <figcaption>
+            <h3 class="heading-sm">Reactions</h3>
+            <p class="content-md">A grade 1 teacher can see what another grade 1 class is doing and appreciate it. This turns a school app into a community.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="cs-block" id="sec-c" aria-labelledby="sec-c-title">
-      <h2 id="sec-c-title" class="heading-md"><span class="badge">C</span>Key Insights</h2>
+      <h2 id="sec-c-title" class="heading-md"><span class="badge">D</span>Key Insights</h2>
       <p class="cs-question content-lg text-01">What actually shaped the direction?</p>
       <div class="insights insights--2x2"><div class="card card--tile"><h3 class="heading-sm"><span class="emoji" aria-hidden="true">🏗️</span> Without documented architecture, every release was a gamble</h3><p class="content-md">Engineering had no shared source of truth for how the app was structured, which is a direct line to why APK builds had ballooned to roughly 30 a month.</p></div><div class="card card--tile"><h3 class="heading-sm"><span class="emoji" aria-hidden="true">🛡️</span> Most breakage was preventable before a line of code was written</h3><p class="content-md">Once use cases were mapped upfront, the vast majority could be caught at the spec stage instead of in production.</p></div><div class="card card--tile"><h3 class="heading-sm"><span class="emoji" aria-hidden="true">🎁</span> Reward systems needed their own dedicated logic layer</h3><p class="content-md">Bolting gamification onto an undocumented structure was part of what made releases fragile in the first place.</p></div><div class="card card--tile"><h3 class="heading-sm"><span class="emoji" aria-hidden="true">🎨</span> A consistent design language was infrastructure, not decoration</h3><p class="content-md">It's what let design and engineering stay aligned as the sprint cadence tightened.</p></div></div>
     </section>
 <section class="cs-block" id="sec-d" aria-labelledby="sec-d-title">
-      <h2 id="sec-d-title" class="heading-md"><span class="badge">D</span>Design Decisions</h2>
+      <h2 id="sec-d-title" class="heading-md"><span class="badge">E</span>Design Decisions</h2>
       <p class="cs-question content-lg text-01">How did each insight turn into a call?</p>
       <p class="eyebrow">Insight → Without documented architecture, every release was a gamble</p>
       <p><strong>Decision:</strong> Built the foundational information architecture and logic specifications before any further screens were built — giving engineering an actual structure to build against instead of reverse-engineering intent from whatever shipped last.</p>
@@ -111,18 +168,18 @@
       <div class="gallery"><img src="images/tinker-village/d-design-decisions-design-language-artifact-1.jpg" alt="Design language artifact 1" loading="lazy" decoding="async"><img src="images/tinker-village/d-design-decisions-design-language-artifact-2.jpg" alt="Design language artifact 2" loading="lazy" decoding="async"><img src="images/tinker-village/d-design-decisions-design-language-artifact-3.jpg" alt="Design language artifact 3" loading="lazy" decoding="async"><img src="images/tinker-village/d-design-decisions-design-language-artifact-4.jpg" alt="Design language artifact 4" loading="lazy" decoding="async"></div>
     </section>
 <section class="cs-block" id="sec-e" aria-labelledby="sec-e-title">
-      <h2 id="sec-e-title" class="heading-md"><span class="badge">E</span>Final Solution</h2>
+      <h2 id="sec-e-title" class="heading-md"><span class="badge">F</span>Final Solution</h2>
       <p class="cs-question content-lg text-01">What did it look like end to end?</p>
       <div class="gallery"><img src="images/tinker-village/e-final-solution-teacher-dashboard-highlights-in-progress-and.jpg" alt="Teacher dashboard — highlights, in-progress and upcoming activities" loading="lazy" decoding="async"><img src="images/tinker-village/e-final-solution-onboarding-nudge-create-your-first-post.jpg" alt="Onboarding nudge — create your first post" loading="lazy" decoding="async"><img src="images/tinker-village/e-final-solution-feed-walkthrough-tooltip.jpg" alt="Feed walkthrough tooltip" loading="lazy" decoding="async"><img src="images/tinker-village/e-final-solution-certificate-progress-learning-designer-and.jpg" alt="Certificate progress — Learning Designer and Senior Learning Designer tracks" loading="lazy" decoding="async"><img src="images/tinker-village/e-final-solution-course-assets-dropdown-and-answer-key-previews.jpg" alt="Course assets dropdown and answer key previews" loading="lazy" decoding="async"><img src="images/tinker-village/e-final-solution-communities-selected-community-and-member-list.jpg" alt="Communities — selected community and member list" loading="lazy" decoding="async"><img src="images/tinker-village/e-final-solution-events-page-detail.jpg" alt="Events page detail" loading="lazy" decoding="async"></div>
     </section>
 <section class="cs-block" id="sec-f" aria-labelledby="sec-f-title">
-      <h2 id="sec-f-title" class="heading-md"><span class="badge">F</span>Validation &amp; Collaboration</h2>
+      <h2 id="sec-f-title" class="heading-md"><span class="badge">G</span>Validation &amp; Collaboration</h2>
       <p class="cs-question content-lg text-01">How was it tested against reality?</p>
       <p>A dedicated bug-tracking and stress-testing process, run in Notion, gave the team a shared, visible way to catch issues before they shipped — closing the loop the missing architecture had left open.</p>
       <div class="gallery"><img src="images/tinker-village/f-validation-stress-testing-artifact-1.jpg" alt="Stress testing artifact 1" loading="lazy" decoding="async"><img src="images/tinker-village/f-validation-stress-testing-artifact-2.jpg" alt="Stress testing artifact 2" loading="lazy" decoding="async"><img src="images/tinker-village/f-validation-tinker-village-bug-tracker-in-notion.jpg" alt="Tinker Village bug tracker in Notion" loading="lazy" decoding="async"></div>
     </section>
 <section class="cs-block" id="sec-g" aria-labelledby="sec-g-title">
-      <h2 id="sec-g-title" class="heading-md"><span class="badge">G</span>Outcome</h2>
+      <h2 id="sec-g-title" class="heading-md"><span class="badge">H</span>Outcome</h2>
       <p class="cs-question content-lg text-01">What changed as a result?</p>
       <div class="stats stats--two"><div class="stat"><div class="stat__value">30 → 3</div><p class="label">monthly APK builds, reduced through upfront logic specifications and architecture</p></div><div class="stat"><div class="stat__value">90%</div><p class="label">of use cases documented and caught before a single line of code was written</p></div></div>
       <p class="eyebrow">User Retention</p>
@@ -146,7 +203,7 @@
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <span>Mumbai, India</span>
+    <span>team? me, myself and i</span>
     <span>built with claude, deployed on github</span>
     <span>©2026 bhairavi thul</span>
   </div>
@@ -155,7 +212,7 @@
 <!-- Floating section outline -->
 <div class="toc" data-toc>
   <button class="toc__toggle" type="button" aria-expanded="false" aria-controls="toc-panel"><span>Sections</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="toc__panel" id="toc-panel"><a href="#sec-a"><span class="badge">A</span>Problem</a><a href="#sec-b"><span class="badge">B</span>My Role</a><a href="#sec-c"><span class="badge">C</span>Key Insights</a><a href="#sec-d"><span class="badge">D</span>Design Decisions</a><a href="#sec-e"><span class="badge">E</span>Final Solution</a><a href="#sec-f"><span class="badge">F</span>Validation &amp; Collaboration</a><a href="#sec-g"><span class="badge">G</span>Outcome</a></div>
+  <div class="toc__panel" id="toc-panel"><a href="#sec-a"><span class="badge">A</span>Problem</a><a href="#sec-b"><span class="badge">B</span>My Role</a><a href="#sec-features"><span class="badge">C</span>Features Delivered</a><a href="#sec-c"><span class="badge">D</span>Key Insights</a><a href="#sec-d"><span class="badge">E</span>Design Decisions</a><a href="#sec-e"><span class="badge">F</span>Final Solution</a><a href="#sec-f"><span class="badge">G</span>Validation &amp; Collaboration</a><a href="#sec-g"><span class="badge">H</span>Outcome</a></div>
 </div>
 
 <script src="js/main.js" defer></script>
